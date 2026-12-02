@@ -84,7 +84,6 @@ If no limit is specified ( as in `/api/person`), all persons are returned.
 | 400 | Bad Request - Invalid limit parameter |
 | 204 | No Content - The requested source does not contain any data |
 | 500 | Internal Server Error - An unexpected error occurred |
-| 
 
 ## Example of future Improvements
 - Move the data filepath to a config file, so it can be changed without editing the code, making the project less hardcoded.
