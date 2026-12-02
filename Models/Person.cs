@@ -12,7 +12,6 @@ public partial class Person
     public int Age { get; }
     public string Email { get; }
 
-    
     public Person(int id, string name, int age, string email)
     {
         Id = id;

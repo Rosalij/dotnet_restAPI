@@ -10,20 +10,29 @@ namespace dotnet_restAPI.Controllers;
 
 public class PersonController : ControllerBase
 {
-    // Dependency injection of PersonCsvReader Service to read data from CSV file.
-    private readonly PersonCsvReader _personCsvReader;
-    public PersonController(PersonCsvReader personCsvReader)
-    { 
-        _personCsvReader = personCsvReader;
+    // Dependency injection of PersonService Service to read data from CSV file.
+    private readonly IPersonService _personService;
+    public PersonController(IPersonService personService)
+    {
+        _personService = personService;
     }
 
-    // GET api/person
+    // GET api/person?limit={limit}
     [HttpGet]
-    public async Task<ActionResult<List<Person>>> Get(CancellationToken cancellationToken)
+    public async Task<ActionResult<List<Person>>> GetLimited([FromQuery] int? limit, CancellationToken cancellationToken)
     {
-        var people = await _personCsvReader.ReadAsync(cancellationToken);
-        return Ok(people);
+        if (limit < 0 || limit is 0)
+        {
+            return Problem(detail: "Limit has to be set to a positive number", statusCode: StatusCodes.Status400BadRequest);
+        }
+
+        var persons = await _personService.GetPeopleAsync(limit, cancellationToken);
+
+        if (persons is null || persons.Count is 0)
+        {
+            return NoContent();
+        }
+
+        return Ok(persons);
     }
 }
-
-
