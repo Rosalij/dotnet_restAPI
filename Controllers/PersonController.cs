@@ -19,9 +19,9 @@ public class PersonController : ControllerBase
 
     // GET api/person
     [HttpGet]
-    public ActionResult<List<Person>> Get()
+    public async Task<ActionResult<List<Person>>> Get(CancellationToken cancellationToken)
     {
-        var people = _personCsvReader.Read();
+        var people = await _personCsvReader.ReadAsync(cancellationToken);
         return Ok(people);
     }
 }
