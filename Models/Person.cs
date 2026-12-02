@@ -1,7 +1,11 @@
-﻿// The Person class is used to model the data for a person in the application.
+﻿// The Person class is used to model the data for a person.
+using CsvHelper;
+
 namespace dotnet_restAPI.Models;
 
-public class Person
+// CsvRecord from CsvHelper library is used to map the CSV file data to the Person model.
+[CsvRecord]
+public partial class Person
 {
     public int Id { get; }
     public string Name { get; }
